@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;}
+
+h2 {
+  color: #ff1493;
+  font-size: 25px;
+}
+
+.conteiner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  background: #f0cdf0;
+  box-shadow: 0 30px 20px rgba(0, 0, 0, 0.15);
+  padding: 40px 60px;
+  border-radius: 15px;
+}
+
+
+.reset {
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: 3px solid #fa0075ff;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.reset:hover {
+  background-color: #ea2e86ff;
+  transform: scale(1.05);
+}
+
+
+.game {
+  width: 430px;
+  height: 430px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  perspective: 500px;
+}
+
+
+.item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f83d7eff;
+  font-size: 2em;
+  transform: rotateY(0deg);
+  transition: transform 0.25s;
+  backface-visibility: hidden;
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+ background: #FFB6C1;
+  transform: rotateY(0deg);
+  transition: 0.25s;
+  backface-visibility: hidden;
+}
+
+.item.boxOpen {
+  transform: rotateY(0deg);
+}
+
+.item.boxOpen::after {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.item.matched {
+  opacity: 0.5;
+  pointer-events: none;
+}
